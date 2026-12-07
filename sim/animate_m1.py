@@ -39,6 +39,7 @@ def run(A, informed, xg, x0, delta, dt=0.01, T=20.0, drop=None):
 def main():
     graph = sys.argv[1] if len(sys.argv) > 1 and not sys.argv[1].startswith("--") else "ring"
     drop = (3, 8.0) if "--drop" in sys.argv else None
+    T = float(sys.argv[sys.argv.index("--T") + 1]) if "--T" in sys.argv else 60.0   # long enough to settle
     builders = {"ring": ring, "line": line, "complete": complete}
     if graph not in builders:
         sys.exit(f"unknown graph '{graph}', use one of: {', '.join(builders)}")
@@ -48,9 +49,9 @@ def main():
     delta = offsets(n)
     xg = np.array([5.0, 3.0])
     x0 = np.random.default_rng(0).normal(0, 1.5, (n, 2))   # same first draw as sims.py
-    X, ALIVE = run(A, [0], xg, x0, delta, dt=dt, drop=drop)
+    X, ALIVE = run(A, [0], xg, x0, delta, dt=dt, T=T, drop=drop)
 
-    stride = 10                                  # draw every 10th step -> 200 frames for 20 s
+    stride = max(1, len(X) // 300)               # about 300 frames -> a 15 s video at 20 fps
     frames = list(range(0, len(X), stride))
 
     fig, ax = plt.subplots(figsize=(6, 6))
