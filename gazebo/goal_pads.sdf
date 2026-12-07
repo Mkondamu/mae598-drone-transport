@@ -1,0 +1,30 @@
+<?xml version="1.0"?>
+<!-- Visual-only target pads for the M1 Gazebo run (no collision, static).
+     Blue pad = x3 target (2,2), orange pad = X4 target (4,2), green bar = drop zone around goal (3,2). -->
+<sdf version="1.9">
+  <model name="goal_pads">
+    <static>true</static>
+    <link name="pads">
+      <visual name="x3_target">
+        <pose>2 2 0.01 0 0 0</pose>
+        <geometry><box><size>0.5 0.5 0.02</size></box></geometry>
+        <material><ambient>0.1 0.3 0.9 1</ambient><diffuse>0.1 0.3 0.9 1</diffuse></material>
+      </visual>
+      <visual name="x4_target">
+        <pose>4 2 0.01 0 0 0</pose>
+        <geometry><box><size>0.5 0.5 0.02</size></box></geometry>
+        <material><ambient>1 0.5 0 1</ambient><diffuse>1 0.5 0 1</diffuse></material>
+      </visual>
+      <visual name="drop_zone">
+        <pose>3 2 0.005 0 0 0</pose>
+        <geometry><box><size>2.8 0.15 0.01</size></box></geometry>
+        <material><ambient>0 0.7 0 1</ambient><diffuse>0 0.7 0 1</diffuse></material>
+      </visual>
+      <visual name="payload_box">
+        <pose>3 2 0.3 0 0 0</pose>
+        <geometry><box><size>0.6 0.6 0.6</size></box></geometry>
+        <material><ambient>0.55 0.35 0.15 1</ambient><diffuse>0.55 0.35 0.15 1</diffuse></material>
+      </visual>
+    </link>
+  </model>
+</sdf>
