@@ -67,7 +67,7 @@ def sim_m2(n, k, delta, x0, c0, cdot, wind=0.0, dt=0.01, T=10.0):
     emax = np.zeros(steps); dmin = np.zeros(steps)
     for s in range(steps):
         e = x - c - delta
-        w = wind * np.array([np.cos(3 * t[s]), np.sin(2 * t[s])])  # bounded: |w| <= wind
+        w = wind * np.array([np.cos(3 * t[s]), np.sin(3 * t[s])])  # |w| = wind exactly
         u = cdot - k * e
         x = x + dt * (u + w); c = c + dt * cdot
         emax[s] = np.max(np.linalg.norm(x - c - delta, axis=1))
@@ -106,6 +106,8 @@ if __name__ == "__main__":
     x0b = c0 + delta + rng.normal(0, 0.15, (n, 2))   # small initial errors: safe condition holds
     for wind in (0.0, 0.3):
         t, emax, dmin = sim_m2(n, 2.0, delta, x0b, c0, cdot, wind=wind)
+        print(f"M2 wind={wind}: E0 = {emax[0]:.3f}, max |e| after t=2 s = {emax[t > 2].max():.3f}, "
+              f"min distance = {dmin.min():.3f}")
         plt.subplot(1, 2, 1); plt.semilogy(t, emax, label=f"wind={wind}")
         plt.subplot(1, 2, 2); plt.plot(t, dmin, label=f"wind={wind}")
     plt.subplot(1, 2, 1); plt.xlabel("t"); plt.ylabel("max |e_i|"); plt.legend()
